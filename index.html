@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard | Cybersecurity Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <a href="#about">About</a>
+<a href="#contact">Contact</a>
+</head>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+
+    <h2>About CyberGuard</h2>
+
+    <p class="about-description">
+        CyberGuard is a cybersecurity awareness platform
+        designed to help people understand online threats
+        and protect their digital lives.
+
+        Our mission is to make the internet a safer place
+        through simple security tips, educational content,
+        and interactive quizzes.
+    </p>
+
+    <div class="about-cards">
+
+        <div class="about-card">
+            <h3>Our Mission</h3>
+            <p>
+                Educate users about cybersecurity
+                and online safety.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>Our Goal</h3>
+            <p>
+                Help people recognize cyber threats
+                and make safer decisions online.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>Our Vision</h3>
+            <p>
+                Build a safer digital environment
+                for everyone.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+
+    <h2>Contact Us</h2>
+
+    <p>
+        Have a question or suggestion?
+        We would love to hear from you.
+    </p>
+
+    <form class="contact-form"
+          onsubmit="sendMessage(event)">
+
+        <input type="text"
+               placeholder="Your Name"
+               required>
+
+        <input type="email"
+               placeholder="Your Email"
+               required>
+
+        <textarea placeholder="Your Message"
+                  rows="5"
+                  required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <p id="contact-feedback"></p>
+
+</section>
+
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <h1>CyberGuard<span>.</span></h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#security-tips">Security Tips</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+
+        
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            🛡️ CYBERSECURITY AWARENESS
+        </span>
+
+        <h2>
+            Your Digital Safety
+            <span>Starts Here.</span>
+        </h2>
+
+        <p>
+            Discover online threats, learn essential security tips,
+            and protect your digital life with CyberGuard.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#tips" class="learn-more">
+                Explore Security Tips →
+            </a>
+
+            <a href="#about" class="secondary-button">
+                Learn More
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- Security Tips -->
+        <section class="tips-section" id="tips">
+            <h2>Protect Yourself <span>Online</span></h2>
+            <p>Discover simple ways to stay safe in the digital world.</p>
+
+            <div class="tips">
+
+                <div class="card">
+                    <h3>🎣 Phishing Awareness</h3>
+                    <p>Learn how to recognize suspicious emails and links.</p>
+                    <a href="phishing.html" class="learn-more">Learn More →</a>
+                </div>
+
+                <div class="card">
+                    <h3>🔐 Password Safety</h3>
+                    <p>Discover how to create strong and secure passwords.</p>
+                    <a href="password.html" class="learn-more">Learn More →</a>
+                </div>
+
+                <div class="card">
+                    <h3>🌐 Safe Browsing</h3>
+                    <p>Learn how to browse the internet safely.</p>
+                    <a href="browsing.html" class="learn-more">Learn More →</a>
+                </div>
+
+                <div class="card">
+                    <h3>🛡️ Privacy Protection</h3>
+                    <p>Protect your personal information online.</p>
+                    <a href="privacy.html" class="learn-more">Learn More →</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="tips-result" class="result"></section>
+
+        <!-- Quiz -->
+        <section class="quiz" id="quiz">
+            <h2>Test Your Cybersecurity Knowledge</h2>
+            <p>Answer the questions and test your security awareness.</p>
+     
+
+            <div class="quiz-box">
+                <h3 id="question">Question appears here</h3>
+                <div class="progress-container">
+    <div id="progress-bar"></div>
+</div>
+
+                <div id="answers"></div>
+
+                <p id="feedback"></p>
+
+                <button id="next-question" onclick="nextQuestion()">
+                    Next Question
+                </button>
+
+                <p id="score"></p>
+            </div>
+        </section>
+
+<section id="security-tips" class="tips-section">
+
+    <h2>Security Tips</h2>
+
+    <p class="section-description">
+        Learn how to protect yourself from online threats.
+    </p>
+
+    <div class="tips-container">
+
+        <button onclick="showTips('phishing')">
+            Phishing Protection
+        </button>
+
+        <button onclick="showTips('password')">
+            Password Security
+        </button>
+
+        <button onclick="showTips('browsing')">
+            Safe Browsing
+        </button>
+
+        <button onclick="showTips('privacy')">
+            Online Privacy
+        </button>
+
+    </div>
+
+
+        <p>Select a category to discover security tips.</p>
+
+
+</section>
+
+
+        <!-- Mission -->
+        <section class="mission" id="about">
+            <h2>Our <span>Mission</span></h2>
+
+            <p>
+                Our mission is to make cybersecurity awareness accessible to everyone.
+                CyberGuard helps users understand online threats, protect their personal
+                information, create safer passwords, and browse the internet securely.
+                We believe that a safer digital world starts with knowledge and awareness.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h2>CyberGuard<span>.</span></h2>
+        <p>Stay informed. Stay protected.</p>
+
+        <p class="copyright">
+            © 2026 CyberGuard. All rights reserved.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

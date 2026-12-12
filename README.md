@@ -1,72 +1,58 @@
+# CYBERNEX – Cybersecurity Awareness Platform
 
-# 🛡️ CyberGuard – Security Tips
+**Think Smart. Stay Secure.**
 
-## 📌 Project Overview
+CYBERNEX is a web-based cybersecurity awareness platform designed to help users understand common online threats and learn how to protect their digital lives.
 
-CyberGuard is a simple educational website designed to raise awareness about cybersecurity and help users stay safe online.
+## Features
 
-It provides useful security tips and an interactive quiz to test users' knowledge of basic cybersecurity concepts.
+- **Security Tips:** Practical advice for safer online activities.
+- **Cyber Threats Library:** Explore 20 common cybersecurity threats.
+- **Threat Search:** Search and filter threats easily.
+- **Threat Details:** Interactive information about threats, warning signs, and protection methods.
+- **Interactive Quiz:** Test your cybersecurity knowledge.
+- **Dark / Light Mode:** Switch between two visual themes.
+- **Responsive Design:** Designed to work on desktop, tablet, and mobile screens.
+- **About & Contact:** Learn more about the platform and find its contact section.
 
-## 🎯 Project Objectives
-
-- Raise awareness about online security.
-- Teach users how to protect their accounts.
-- Help users recognize phishing attacks.
-- Promote safe internet browsing.
-- Encourage privacy protection.
-
-## ✨ Features
-
-- **Phishing Awareness:** Learn how to identify suspicious emails and links.
-- **Password Safety:** Discover how to create strong and secure passwords.
-- **Safe Browsing:** Learn how to browse the internet safely.
-- **Privacy Protection:** Understand how to protect personal information.
-- **Interactive Quiz:** Test cybersecurity knowledge and get an instant score.
-
-## 🛠️ Technologies Used
+## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
+- Git & GitHub
 
-## 📂 Project Structure
+## Project Structure
 
-CyberGuard/
+```text
+CyberGuard-Security-Tips/
 │
 ├── index.html
+├── style.css
+├── script.js
 ├── phishing.html
 ├── password.html
 ├── browsing.html
-├── privacy.html
-├── style.css
-├── script.js
-└── README.md
+└── privacy.html
+```
 
-## 🚀 How to Run the Project
+## How to Run
 
-1. Download or clone the project.
-2. Open the project folder.
-3. Open `index.html` in your web browser.
-4. Explore the security tips and try the quiz.
+1. Clone or download this repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html`.
+4. Run the website using the Live Server extension.
 
-## 🎓 Learning Outcomes
+## Project Purpose
 
-Through this project, we practiced:
+The goal of CYBERNEX is to make cybersecurity awareness easier and more accessible through educational content and interactive features.
 
-- Creating web pages using HTML.
-- Styling websites using CSS.
-- Adding interactivity with JavaScript.
-- Understanding basic cybersecurity concepts.
-- Working with multiple web pages.
+## Author
 
-## 👩‍💻 Project Information
+**Ikrame Rachid**
 
-**Project Name:** CyberGuard – Security Tips
+First-Year Student – Networks, Cybersecurity and AI
 
-**Field:** Cybersecurity
+## License
 
-**Project Type:** Educational Website
-
----
-
-© 2026 CyberGuard. All rights reserved.
+This project was created for educational purposes.

@@ -379,12 +379,288 @@ function restartQuiz() {
 // Start quiz
 loadQuestion();
 
-function sendMessage(event) {
+async function sendMessage(event) {
     event.preventDefault();
 
-    document.getElementById("contact-feedback").textContent =
-        "Thank you! Your message has been received.";
+    const form = event.currentTarget;
+    const feedback = document.getElementById("contact-feedback");
+    const submitButton = form.querySelector('button[type="submit"]');
 
-    event.target.reset();
+    if (form.dataset.submitting === "true") return;
+
+    form.dataset.submitting = "true";
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    feedback.textContent = "";
+
+    try {
+        const response = await fetch("https://formspree.io/f/xzegeveq", {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+                Accept: "application/json"
+            }
+        });
+
+        if (!response.ok) {
+            feedback.textContent =
+                "Sorry, your message could not be sent. Please try again.";
+            return;
+        }
+
+        feedback.textContent = "Thank you! Your message has been sent.";
+        form.reset();
+    } catch (error) {
+        feedback.textContent =
+            "Unable to send your message. Check your connection and try again.";
+    } finally {
+        form.dataset.submitting = "false";
+        submitButton.disabled = false;
+        submitButton.textContent = "Send Message";
+    }
 }
 const result = document.getElementById("tips-result");
+
+// Cyber Threats Library Search
+
+const threatSearch = document.getElementById("threatSearch");
+
+if (threatSearch) {
+    const threatCards = document.querySelectorAll(".threat-card");
+    const threatCount = document.getElementById("threatCount");
+    const noThreats = document.getElementById("noThreats");
+
+    threatSearch.addEventListener("input", function () {
+        const searchValue = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        threatCards.forEach(card => {
+            const matches = card.textContent.toLowerCase().includes(searchValue);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        threatCount.textContent = `Showing ${visibleCount} threats`;
+
+        noThreats.hidden = visibleCount !== 0;
+    });
+}
+
+// Threat Details Modal
+
+const threatModal = document.getElementById("threatModal");
+const closeModal = document.getElementById("closeModal");
+
+const threatDetails = {
+    "Phishing": {
+        icon: "🎣",
+        description: "Phishing is a cyberattack where criminals use fake emails, messages, or websites to trick people into sharing sensitive information.",
+        signs: "Unexpected messages, suspicious links, spelling mistakes, and urgent requests for personal information.",
+        protection: "Check the sender, avoid suspicious links, never share passwords, and use multi-factor authentication."
+    },
+
+    "Malware": {
+        icon: "🦠",
+        description: "Malware is software designed to harm devices, steal information, or access systems without permission.",
+        signs: "Unexpected pop-ups, unusual device behavior, unknown applications, or security warnings.",
+        protection: "Keep your software updated, use trusted security tools, and download files only from trusted sources."
+    },
+
+    "Ransomware": {
+        icon: "🔒",
+        description: "Ransomware is a type of malware that blocks access to files or systems and demands payment.",
+        signs: "Files becoming inaccessible, unexpected ransom messages, or unusual file changes.",
+        protection: "Keep backups, update your system, avoid suspicious attachments, and use security software."
+    },
+
+    "Social Engineering": {
+        icon: "🎭",
+        description: "Social engineering manipulates people into revealing confidential information or performing unsafe actions.",
+        signs: "Someone creating urgency, pretending to be trusted, or asking for confidential information.",
+        protection: "Verify identities, take time before responding, and never share confidential information with unknown people."
+    },
+
+    "Spyware": {
+        icon: "🕵️",
+        description: "Spyware is software that secretly monitors user activity and may collect personal information.",
+        signs: "Unknown applications, unusual permissions, or unexpected changes to device settings.",
+        protection: "Review app permissions, install trusted software, and keep your device updated."
+    },
+
+    "DDoS Attacks": {
+    icon: "🌐",
+    description: "A DDoS attack attempts to make an online service unavailable by overwhelming it with traffic.",
+    signs: "A website or online service becoming unusually slow or unavailable.",
+    protection: "Use reliable hosting, traffic monitoring, and professional DDoS protection services."
+},
+
+"Adware": {
+    icon: "📢",
+    description: "Adware is software that displays unwanted advertisements.",
+    signs: "Frequent pop-up ads, browser redirects, and unknown extensions.",
+    protection: "Download apps from trusted sources and review browser extensions."
+},
+
+
+"Trojan Horse": {
+    icon: "🐴",
+    description: "A Trojan Horse is malicious software disguised as a legitimate program.",
+    signs: "Unexpected applications and unusual system activity.",
+    protection: "Avoid unknown downloads and use trusted security software."
+},
+
+"Worms": {
+    icon: "🐛",
+    description: "A worm is malware that can spread between devices or systems.",
+    signs: "Unusual network activity and unexpected system slowdowns.",
+    protection: "Keep systems updated and use network security tools."
+},
+
+"Rootkits": {
+    icon: "🛡️",
+    description: "Rootkits are malicious tools designed to hide unauthorized activity.",
+    signs: "Unusual system behavior and security tools that stop working correctly.",
+    protection: "Keep your operating system updated and use reputable security tools."
+},
+
+"Keyloggers": {
+    icon: "⌨️",
+    description: "A keylogger records keyboard input and may capture sensitive information.",
+    signs: "Unknown software or unexpected account activity.",
+    protection: "Use trusted software and enable multi-factor authentication."
+},
+
+"Man-in-the-Middle": {
+    icon: "🕸️",
+    description: "An attack where someone secretly intercepts communication between two parties.",
+    signs: "Unexpected security warnings or suspicious network connections.",
+    protection: "Use secure websites and avoid untrusted public Wi-Fi."
+},
+
+"Password Attacks": {
+    icon: "🔑",
+    description: "Attempts to gain unauthorized access to accounts using stolen or guessed passwords.",
+    signs: "Unexpected login alerts and unfamiliar account activity.",
+    protection: "Use unique passwords and multi-factor authentication."
+},
+
+"SQL Injection": {
+    icon: "💉",
+    description: "A web vulnerability that can allow unauthorized access to database information.",
+    signs: "Unexpected website errors or unusual database behavior.",
+    protection: "Developers should use parameterized queries and validate input."
+},
+
+"Cross-Site Scripting (XSS)": {
+    icon: "🌐",
+    description: "A web vulnerability that allows malicious scripts to run in another user's browser.",
+    signs: "Unexpected page behavior or suspicious content.",
+    protection: "Developers should encode output and validate input."
+},
+
+"DNS Spoofing": {
+    icon: "📡",
+    description: "An attack that misleads a device into connecting to an incorrect website address.",
+    signs: "Unexpected redirects or websites that look different from the real ones.",
+    protection: "Check website addresses and use trusted DNS services."
+},
+
+"Identity Theft": {
+    icon: "🪪",
+    description: "Using another person's personal information without permission.",
+    signs: "Unfamiliar account activity or unexpected account notifications.",
+    protection: "Protect personal information and enable multi-factor authentication."
+},
+
+"Insider Threats": {
+    icon: "👤",
+    description: "A security risk caused by someone inside an organization misusing access or accidentally exposing information.",
+    signs: "Unusual access patterns or unexpected sharing of confidential information.",
+    protection: "Use access controls and security awareness training."
+},
+
+"Zero-Day Vulnerabilities": {
+    icon: "⚠️",
+    description: "A software weakness that has not yet been fixed by its developer.",
+    signs: "Security alerts about newly discovered software weaknesses.",
+    protection: "Install security updates promptly and use reputable security software."
+},
+
+"Supply Chain Attacks": {
+    icon: "🔗",
+    description: "An attack that targets an organization through a supplier or software component.",
+    signs: "Unexpected software updates or unusual activity involving trusted services.",
+    protection: "Use trusted software sources and review supplier security."
+}
+
+
+}; // نهاية threatDetails
+if (threatModal && closeModal) {
+    const cards = document.querySelectorAll(".threat-card");
+
+    cards.forEach(card => {
+        card.style.cursor = "pointer";
+
+        card.addEventListener("click", function () {
+            const title = this.querySelector("h3")?.textContent.trim();
+            const details = threatDetails[title];
+
+            if (!details) return;
+
+            document.getElementById("modalIcon").textContent = details.icon;
+            document.getElementById("modalTitle").textContent = title;
+            document.getElementById("modalDescription").textContent = details.description;
+            document.getElementById("modalSigns").textContent = details.signs;
+            document.getElementById("modalProtection").textContent = details.protection;
+
+            threatModal.style.display = "flex";
+        });
+    });
+
+    closeModal.addEventListener("click", function () {
+        threatModal.style.display = "none";
+    });
+
+    threatModal.addEventListener("click", function (event) {
+        if (event.target === threatModal) {
+            threatModal.style.display = "none";
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            threatModal.style.display = "none";
+        }
+    });
+}
+// Dark / Light Mode
+
+const themeToggle = document.getElementById("themeToggle");
+
+// Load saved theme
+const savedTheme = localStorage.getItem("cybernexTheme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    themeToggle.textContent = "🌙 Dark Mode";
+}
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+
+        document.body.classList.toggle("light-mode");
+
+        if (document.body.classList.contains("light-mode")) {
+            localStorage.setItem("cybernexTheme", "light");
+            themeToggle.textContent = "🌙 Dark Mode";
+        } else {
+            localStorage.setItem("cybernexTheme", "dark");
+            themeToggle.textContent = "☀️ Light Mode";
+        }
+
+    });
+}

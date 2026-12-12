@@ -133,11 +133,11 @@ footer h2 span {
 
 .tips-section {
     text-align: center;
-    padding: 80px 20px;
+    padding: 70px 8%;
 }
 
 .tips-section > h2 {
-    font-size: 36px;
+    font-size: 32px;
     margin-bottom: 15px;
 }
 
@@ -147,7 +147,7 @@ footer h2 span {
 
 .tips-section > p {
     color: var(--muted);
-    margin-bottom: 35px;
+    margin-bottom: 45px;
 }
 
 .tips {
@@ -156,22 +156,6 @@ footer h2 span {
     gap: 25px;
     max-width: 1000px;
     margin: 40px auto;
-}
-
-.card {
-    background: var(--cards);
-    padding: 32px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    text-align: left;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    background: var(--card-hover);
-    border-color: var(--accent);
-    box-shadow: 0 8px 25px rgba(255, 69, 96, 0.08);
 }
 
 .card h3 {
@@ -249,25 +233,6 @@ footer h2 span {
 
 .quiz-box h3 {
     margin-bottom: 20px;
-}
-
-.answer-btn {
-    display: block;
-    width: 100%;
-    margin: 12px 0;
-    padding: 14px;
-    background: var(--background);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.answer-btn:hover {
-    background: var(--accent);
-    color: var(--background);
-    border-color: var(--accent);
 }
 
 #feedback {
@@ -454,73 +419,6 @@ footer p {
    RESPONSIVE DESIGN
 ===================================== */
 
-@media (max-width: 650px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 20px;
-        padding: 18px 5%;
-    }
-
-    .navbar nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .hero {
-        padding: 85px 20px;
-    }
-
-    .hero h2 {
-        font-size: 36px;
-    }
-
-    .tips {
-        grid-template-columns: 1fr;
-    }
-
-    .tips-section > h2 {
-        font-size: 28px;
-    }
-
-    .quiz {
-        padding: 20px 15px;
-    }
-
-    .quiz-box {
-        padding: 22px;
-    }
-
-    .detail-page {
-        padding: 15px;
-    }
-
-    .detail-hero {
-        padding: 45px 15px;
-    }
-
-    .detail-hero h2 {
-        font-size: 30px;
-    }
-
-    .detail-card {
-        padding: 20px;
-    }
-
-    .password-page {
-        padding: 40px 5%;
-    }
-
-    .password-page h2 {
-        font-size: 28px;
-    }
-
-    .mission {
-        padding: 45px 7%;
-    }
-}
-
 /* HERO IMPROVEMENTS */
 
 .hero-content {
@@ -576,20 +474,6 @@ footer p {
 /* =================================
    PREMIUM SECURITY CARDS
 ================================= */
-
-.tips-section {
-    padding: 90px 8%;
-}
-
-.tips-section > h2 {
-    font-size: 38px;
-    margin-bottom: 12px;
-}
-
-.tips-section > p {
-    color: var(--muted);
-    margin-bottom: 45px;
-}
 
 .tips {
     max-width: 1100px;
@@ -647,20 +531,6 @@ footer p {
     padding: 10px 17px;
 }
 
-@media (max-width: 650px) {
-    .tips-section {
-        padding: 55px 6%;
-    }
-
-    .tips-section > h2 {
-        font-size: 29px;
-    }
-
-    .card {
-        padding: 25px;
-    }
-}
-
 .progress-container {
     width: 100%;
     height: 9px;
@@ -676,29 +546,6 @@ footer p {
     background: var(--accent);
     border-radius: 20px;
     transition: width 0.4s ease;
-}
-
-.answer-btn {
-    display: block;
-    width: 100%;
-    margin: 12px 0;
-    padding: 15px;
-    background: #24151F;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.answer-btn:hover:not(:disabled) {
-    border-color: var(--accent);
-    transform: translateX(5px);
-}
-
-.answer-btn:disabled {
-    cursor: default;
-    opacity: 0.9;
 }
 
 .answer-btn.correct {
@@ -733,7 +580,7 @@ footer p {
     transition: 0.3s;
 }
 
-.answer-btn:hover {
+.answer-btn:hover:not(:disabled) {
     background: #402033;
     border-color: #FF4560;
     transform: translateX(5px);
@@ -753,16 +600,6 @@ footer p {
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
-}
-
-.tips-section {
-    padding: 70px 8%;
-    text-align: center;
-}
-
-.tips-section h2 {
-    font-size: 32px;
-    margin-bottom: 15px;
 }
 
 .section-description {
@@ -956,6 +793,7 @@ footer p {
 
     /* Navbar */
     .navbar {
+        flex-direction: column;
         padding: 18px 15px;
         gap: 15px;
     }
@@ -965,6 +803,7 @@ footer p {
     }
 
     .navbar nav {
+        flex-wrap: wrap;
         gap: 12px;
         justify-content: center;
     }
@@ -994,6 +833,10 @@ footer p {
     /* Security Tips */
     .tips-section {
         padding: 55px 18px;
+    }
+
+    .tips-section > h2 {
+        font-size: 29px;
     }
 
     .tips,
@@ -1065,13 +908,25 @@ footer p {
         margin: 25px auto;
     }
 
+    .detail-hero {
+        padding: 45px 15px;
+    }
+
     .detail-hero h2 {
         font-size: 29px;
+    }
+
+    .detail-card {
+        padding: 20px;
     }
 
     /* Password */
     .password-page {
         padding: 40px 18px;
+    }
+
+    .password-page h2 {
+        font-size: 28px;
     }
 
     /* Footer */
@@ -1102,4 +957,201 @@ footer p {
     .quiz-box {
         padding: 15px 10px;
     }
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+/* Cyber Threats Library */
+
+.threat-library {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.library-header {
+    margin-bottom: 35px;
+}
+
+.library-header h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.library-header p {
+    margin-bottom: 25px;
+}
+
+.threat-search {
+    width: 100%;
+    max-width: 500px;
+    padding: 14px 18px;
+    border: 1px solid #777;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.threat-count {
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.threat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    text-align: left;
+}
+
+.threat-card {
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    transition: 0.3s ease;
+}
+
+.threat-card:hover {
+    transform: translateY(-6px);
+    border-color: #8b5cf6;
+}
+
+.threat-icon {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.threat-card h3 {
+    margin-bottom: 10px;
+}
+
+.threat-card p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.no-threats {
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+/* Threat Details Modal */
+
+.threat-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.threat-modal-content {
+    background: #171329;
+    color: white;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #8b5cf6;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#modalIcon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.threat-modal-content h2 {
+    color: #a78bfa;
+    margin-bottom: 25px;
+}
+
+.threat-modal-content h3 {
+    color: #c4b5fd;
+    margin: 20px 0 8px;
+}
+
+.threat-modal-content p {
+    line-height: 1.7;
+    color: #e5e5e5;
+}
+/* Dark / Light Mode Button */
+
+.theme-toggle {
+    padding: 10px 15px;
+    border: 1px solid #8b5cf6;
+    border-radius: 8px;
+    background: #171329;
+    color: #c4b5fd;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: #2a2045;
+    border-color: #a78bfa;
+}
+/* Light Mode */
+
+body.light-mode {
+    background: #f5f3ff;
+    color: #241b3d;
+}
+
+body.light-mode .threat-card {
+    background: #ffffff;
+    color: #241b3d;
+    border-color: #ddd6fe;
+}
+
+body.light-mode .threat-card p {
+    color: #4b4560;
+}
+
+body.light-mode .threat-modal-content {
+    background: #ffffff;
+    color: #241b3d;
+}
+
+body.light-mode .threat-modal-content p {
+    color: #4b4560;
+}
+
+body.light-mode .threat-modal-content h2,
+body.light-mode .threat-modal-content h3 {
+    color: #6d28d9;
+}
+
+body.light-mode .theme-toggle {
+    background: #ffffff;
+    color: #6d28d9;
 }

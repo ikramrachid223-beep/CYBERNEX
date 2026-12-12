@@ -47,12 +47,6 @@ CyberGuard-Security-Tips/
 
 The goal of CYBERNEX is to make cybersecurity awareness easier and more accessible through educational content and interactive features.
 
-## Author
-
-**Ikrame Rachid**
-
-First-Year Student – Networks, Cybersecurity and AI
-
 ## License
 
 This project was created for educational purposes.

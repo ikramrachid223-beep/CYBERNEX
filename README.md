@@ -1,4 +1,4 @@
-#🛡️  CYBERNEX – Cybersecurity Awareness Platform
+# 🛡️  CYBERNEX – Cybersecurity Awareness Platform
 
 **Think Smart. Stay Secure.**
 

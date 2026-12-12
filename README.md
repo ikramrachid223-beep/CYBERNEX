@@ -2,7 +2,8 @@
 
 **Think Smart. Stay Secure.**
 
-![CYBERNEX Preview](cybernex-preview.png)
+![CYBERNEX Preview](![Uploading cybernex img.png…]()
+)
 
 CYBERNEX is a web-based cybersecurity awareness platform designed to help users understand common online threats and learn how to protect their digital lives.
 

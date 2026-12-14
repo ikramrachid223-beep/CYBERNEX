@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # 🛡️  CYBERNEX – Cybersecurity Awareness Platform
 
 **Think Smart. Stay Secure.**
@@ -9,6 +10,17 @@ CYBERNEX is a web-based cybersecurity awareness platform designed to help users 
 
 ## Features
 
+=======
+# CYBERNEX – Cybersecurity Awareness Platform
+
+**Think Smart. Stay Secure.**
+![CYBERNEX Preview](ip-subnet-calculator/CyberGuard-Security-Tips/cybernex img.png)
+
+CYBERNEX is a web-based cybersecurity awareness platform designed to help users understand common online threats and learn how to protect their digital lives.
+
+## Features
+
+>>>>>>> Stashed changes
 - **Security Tips:** Practical advice for safer online activities.
 - **Cyber Threats Library:** Explore 20 common cybersecurity threats.
 - **Threat Search:** Search and filter threats easily.
@@ -17,9 +29,13 @@ CYBERNEX is a web-based cybersecurity awareness platform designed to help users 
 - **Dark / Light Mode:** Switch between two visual themes.
 - **Responsive Design:** Designed to work on desktop, tablet, and mobile screens.
 - **About & Contact:** Learn more about the platform and find its contact section.
+<<<<<<< Updated upstream
 
 ## Technologies Used
+=======
+>>>>>>> Stashed changes
 
+## Technologies Used
 - HTML5
 - CSS3
 - JavaScript
@@ -52,4 +68,8 @@ The goal of CYBERNEX is to make cybersecurity awareness easier and more accessib
 
 ## License
 
+<<<<<<< Updated upstream
 This project was created for educational purposes.
+=======
+This project was created for educational purposes.
+>>>>>>> Stashed changes

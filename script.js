@@ -1,4 +1,3 @@
-
 const tips = {
     phishing: [
         "Check the sender's email address.",
@@ -379,6 +378,7 @@ function restartQuiz() {
 // Start quiz
 loadQuestion();
 
+
 async function sendMessage(event) {
     event.preventDefault();
 
@@ -388,12 +388,42 @@ async function sendMessage(event) {
 
     if (form.dataset.submitting === "true") return;
 
+    // Get Turnstile token
+    const token = form.querySelector(
+        '[name="cf-turnstile-response"]'
+    )?.value;
+
+    if (!token) {
+        feedback.textContent = "Please complete the security verification.";
+        return;
+    }
+
     form.dataset.submitting = "true";
     submitButton.disabled = true;
-    submitButton.textContent = "Sending...";
+    submitButton.textContent = "Verifying...";
     feedback.textContent = "";
 
     try {
+        // Verify token on Cloudflare Pages Function
+        const verification = await fetch("/api/verify-turnstile", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ token })
+        });
+
+        const result = await verification.json();
+
+        if (!verification.ok || !result.success) {
+            feedback.textContent = "Security verification failed. Please try again.";
+            if (window.turnstile) turnstile.reset();
+            return;
+        }
+
+        // Send message to Formspree
+        submitButton.textContent = "Sending...";
+
         const response = await fetch("https://formspree.io/f/xzegeveq", {
             method: "POST",
             body: new FormData(form),
@@ -403,23 +433,23 @@ async function sendMessage(event) {
         });
 
         if (!response.ok) {
-            feedback.textContent =
-                "Sorry, your message could not be sent. Please try again.";
+            feedback.textContent = "Sorry, your message could not be sent. Please try again.";
             return;
         }
 
         feedback.textContent = "Thank you! Your message has been sent.";
         form.reset();
+
+        if (window.turnstile) turnstile.reset();
+
     } catch (error) {
-        feedback.textContent =
-            "Unable to send your message. Check your connection and try again.";
+        feedback.textContent = "Unable to send your message. Please try again.";
     } finally {
         form.dataset.submitting = "false";
         submitButton.disabled = false;
         submitButton.textContent = "Send Message";
     }
 }
-const result = document.getElementById("tips-result");
 
 // Cyber Threats Library Search
 

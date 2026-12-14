@@ -12,6 +12,7 @@
     <title>CYBERNEX | THINK SMART. STAY SECURE.</title>
 
     <link rel="stylesheet" href="style.css">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body>
@@ -32,7 +33,9 @@
         ☀️ Light Mode
     </button>
         </nav>
-
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f458e77fad244d189474206eafd79fb7"}'></script>
+<!-- End Cloudflare Web Analytics -->
     </header>
 
     <!-- Main Content -->
@@ -491,6 +494,7 @@
             </p>
 
             <form class="contact-form" onsubmit="sendMessage(event)">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtm83Qc7Wqng_qH"></div>
 
                 <input type="text"
                     name="name"
@@ -506,6 +510,8 @@
                     placeholder="Your Message"
                     rows="5"
                     required></textarea>
+
+                    <button type="submit">Send Message</button>
 
                 <button type="submit">
                     Send Message
